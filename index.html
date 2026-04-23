@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Tráfego · Marcha para Jesus RMC · 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #ff3f00;
+  --blue:   #00b4ff;
+  --navy:   #262987;
+  --cream:  #f9f7e2;
+  --dark:   #0b0f1c;
+  --dark2:  #0e1424;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: url('assets/fundo.jpg') center bottom / cover fixed;
+  color: var(--cream);
+  font-family: 'Barlow', sans-serif;
+  min-height: 100vh;
+  padding: 40px 32px 80px;
+}
+
+/* ── Header ── */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto 40px;
+  padding-bottom: 24px;
+  border-bottom: 3px solid var(--orange);
+}
+.logo-img { height: 72px; width: auto; object-fit: contain; }
+.header-right { text-align: right; }
+.header-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.header-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(1.4rem,2vw,2rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  line-height: 1;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+}
+.header-title span { color: var(--orange); }
+.header-sub {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* ── Org wrap ── */
+.org {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Campaign node ── */
+.campaign {
+  background: var(--orange);
+  border-radius: 14px;
+  padding: 20px 56px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 32px rgba(255,63,0,0.5), 0 2px 8px rgba(0,0,0,0.4);
+  min-width: 360px;
+}
+.campaign:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(255,63,0,0.65), 0 2px 8px rgba(0,0,0,0.4); }
+.node-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 4px;
+}
+.node-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(1.4rem,2.2vw,1.9rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  line-height: 1;
+}
+.node-meta {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.node-meta span { font-size: 0.7rem; color: rgba(255,255,255,0.7); font-weight: 500; }
+.node-meta strong { color: #fff; font-weight: 800; }
+.expand-hint {
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin-top: 8px;
+  font-weight: 700;
+  transition: color 0.2s;
+}
+.campaign:hover .expand-hint { color: rgba(255,255,255,0.9); }
+
+/* Detail panel — campaign */
+.detail-panel {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s;
+  width: 100%;
+  max-width: 500px;
+}
+.detail-panel.open { max-height: 250px; opacity: 1; }
+.detail-inner {
+  background: #0b0f1c;
+  border: 1px solid rgba(255,63,0,0.4);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  padding: 16px 24px;
+  font-size: 0.76rem;
+  line-height: 1.75;
+  color: rgba(249,247,226,0.75);
+}
+.detail-inner b { color: var(--cream); font-weight: 700; }
+
+/* Stems */
+.stem { width: 2px; height: 24px; flex-shrink: 0; }
+.stem.orange { background: var(--orange); }
+.stem.neutral { background: rgba(255,255,255,0.2); }
+
+/* Branch */
+.branch {
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.branch-h {
+  position: absolute;
+  top: 0; left: calc(25% + 1px); right: calc(25% + 1px);
+  height: 2px;
+  background: rgba(255,255,255,0.25);
+}
+.branch-vl {
+  position: absolute; top: 0; left: 25%; width: 2px; height: 100%;
+  background: var(--blue);
+}
+.branch-vr {
+  position: absolute; top: 0; right: 25%; width: 2px; height: 100%;
+  background: #5b60e8;
+}
+
+/* Conjuntos grid */
+.conjuntos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  width: 100%;
+  max-width: 920px;
+}
+
+/* Conjunto node */
+.cj {
+  background: var(--dark);
+  border-radius: 14px;
+  padding: 18px 22px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+}
+.cj::after {
+  content: '';
+  position: absolute;
+  bottom: -20px; left: 50%; transform: translateX(-50%);
+  width: 2px; height: 20px;
+}
+.cj.frio {
+  border: 2px solid var(--blue);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.5), inset 0 1px 0 rgba(0,180,255,0.1);
+}
+.cj.frio:hover {
+  box-shadow: 0 10px 36px rgba(0,0,0,0.6), 0 0 0 1px var(--blue), inset 0 1px 0 rgba(0,180,255,0.15);
+  transform: translateY(-2px);
+}
+.cj.frio::after { background: var(--blue); }
+.cj.quente {
+  border: 2px solid #5b60e8;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.5), inset 0 1px 0 rgba(91,96,232,0.1);
+}
+.cj.quente:hover {
+  box-shadow: 0 10px 36px rgba(0,0,0,0.6), 0 0 0 1px #5b60e8, inset 0 1px 0 rgba(91,96,232,0.15);
+  transform: translateY(-2px);
+}
+.cj.quente::after { background: #5b60e8; }
+
+.cj-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.cj-name {
+  font-family: 'Anton', sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.cj-name.frio   { color: var(--blue); }
+.cj-name.quente { color: #8b8fff; }
+.cj-budget {
+  font-family: 'Anton', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-align: right;
+}
+.cj-budget sub { font-size: 0.65rem; vertical-align: bottom; opacity: 0.65; font-family: 'Barlow', sans-serif; }
+.cj-budget.frio   { color: var(--blue); }
+.cj-budget.quente { color: #8b8fff; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 100px;
+}
+.tag.frio   { background: rgba(0,180,255,0.15); border: 1px solid rgba(0,180,255,0.4); color: var(--blue); }
+.tag.quente { background: rgba(91,96,232,0.15); border: 1px solid rgba(91,96,232,0.4); color: #9ca3ff; }
+
+.expand-hint-cj {
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-top: 10px;
+  transition: color 0.2s;
+}
+.frio  .expand-hint-cj { color: rgba(0,180,255,0.45); }
+.frio:hover  .expand-hint-cj { color: var(--blue); }
+.quente .expand-hint-cj { color: rgba(91,96,232,0.45); }
+.quente:hover .expand-hint-cj { color: #8b8fff; }
+
+/* Detail panels — conjuntos */
+.cj-detail {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s;
+}
+.cj-detail.open { max-height: 200px; opacity: 1; }
+.cj-detail-inner {
+  border-radius: 0 0 10px 10px;
+  padding: 12px 16px;
+  font-size: 0.73rem;
+  line-height: 1.7;
+  color: rgba(249,247,226,0.7);
+  margin-top: -4px;
+}
+.cj-detail-inner.frio   { background: #0b0f1c; border: 1px solid rgba(0,180,255,0.25); border-top: none; }
+.cj-detail-inner.quente { background: #0b0f1c; border: 1px solid rgba(91,96,232,0.25); border-top: none; }
+.cj-detail-inner b { color: var(--cream); font-weight: 700; }
+
+/* Criativo stems */
+.cj-stems {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  width: 100%;
+  max-width: 920px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.cj-stem { display: flex; justify-content: center; }
+.cj-stem div { width: 2px; height: 100%; }
+.cj-stem.frio div   { background: rgba(0,180,255,0.45); }
+.cj-stem.quente div { background: rgba(91,96,232,0.45); }
+
+/* Criativo cards */
+.criativos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  width: 100%;
+  max-width: 920px;
+}
+.cr-group {
+  background: var(--dark2);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.cr-eye {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+.cr-eye.frio   { color: rgba(0,180,255,0.55); }
+.cr-eye.quente { color: rgba(91,96,232,0.55); }
+.cr-item { display: flex; align-items: center; gap: 9px; font-size: 0.72rem; color: rgba(249,247,226,0.7); font-weight: 500; }
+.cr-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+.cr-dot.frio   { background: var(--blue); }
+.cr-dot.quente { background: #8b8fff; }
+
+/* Budget strip */
+.budget-strip {
+  max-width: 920px;
+  width: 100%;
+  margin-top: 36px;
+  background: var(--dark);
+  border: 1px solid rgba(255,63,0,0.3);
+  border-radius: 14px;
+  padding: 20px 32px;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+.bs-item { text-align: center; padding: 0 12px; }
+.bs-item + .bs-item { border-left: 1px solid rgba(255,255,255,0.07); }
+.bs-val {
+  font-family: 'Anton', sans-serif;
+  font-size: 1.9rem;
+  letter-spacing: 0.04em;
+  color: var(--orange);
+}
+.bs-lbl {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: rgba(249,247,226,0.35);
+  margin-top: 3px;
+}
+
+/* Footer */
+.footer {
+  max-width: 1100px;
+  margin: 40px auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.footer-text {
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+.footer-dots { display: flex; gap: 7px; }
+.fdot { width: 6px; height: 6px; border-radius: 50%; }
+
+/* PDF button */
+.pdf-btn {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  background: var(--orange);
+  color: #fff;
+  border: none;
+  border-radius: 100px;
+  padding: 12px 24px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 20px rgba(255,63,0,0.45);
+  transition: all 0.2s;
+  z-index: 100;
+}
+.pdf-btn:hover { background: #e63600; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,63,0,0.6); }
+
+
+/* ════════════════════════════════
+   RESPONSIVO
+════════════════════════════════ */
+
+/* Tablet */
+@media (max-width: 860px) {
+  body { padding: 28px 20px 80px; }
+
+  .page-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .header-right { text-align: left; }
+
+  .campaign { padding: 18px 28px; min-width: unset; width: 100%; }
+
+  .branch { max-width: 100%; }
+  .branch-vl { left: 25%; }
+  .branch-vr { right: 25%; }
+
+  .conjuntos, .criativos { max-width: 100%; gap: 16px; }
+  .cj-stems { max-width: 100%; gap: 16px; }
+
+  .budget-strip { max-width: 100%; padding: 16px 20px; }
+  .bs-val { font-size: 1.5rem; }
+
+  .org { gap: 0; }
+  .detail-panel { max-width: 100%; }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  body { padding: 20px 14px 90px; }
+
+  /* Header */
+  .logo-img { height: 52px; }
+  .header-title { font-size: 1.3rem; }
+  .page-header { margin-bottom: 28px; padding-bottom: 18px; }
+
+  /* Campaign */
+  .campaign { padding: 16px 18px; border-radius: 12px; }
+  .node-title { font-size: 1.3rem; }
+  .node-meta { gap: 6px; }
+  .node-meta span { font-size: 0.65rem; }
+
+  /* Branch — simplifica pra mobile (sem horizontal, só vertical) */
+  .branch { height: 20px; }
+  .branch-h { display: none; }
+  .branch-vl { left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.2); }
+  .branch-vr { display: none; }
+
+  /* Conjuntos — empilhar */
+  .conjuntos {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .cj { border-radius: 12px; }
+  .cj::after { display: none; }
+  .cj.frio  { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: none; }
+  .cj.quente { border-top-left-radius: 0; border-top-right-radius: 0; }
+  .cj-name  { font-size: 1.1rem; }
+  .cj-budget { font-size: 1.3rem; }
+
+  /* Detalhe dos conjuntos */
+  .cj-detail-inner.frio   { border-radius: 0; }
+  .cj-detail-inner.quente { border-radius: 0 0 10px 10px; }
+
+  /* Stems entre conjuntos — oculta no mobile */
+  .cj-stems { display: none; }
+
+  /* Criativos — empilhar */
+  .criativos { grid-template-columns: 1fr; gap: 12px; }
+  .cr-group { border-radius: 10px; padding: 12px 14px; }
+  .cr-item { font-size: 0.68rem; }
+
+  /* Budget strip — 2x2 */
+  .budget-strip {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+  }
+  .bs-item { padding: 10px 8px; }
+  .bs-item:nth-child(2) { border-left: 1px solid rgba(255,255,255,0.07); }
+  .bs-item:nth-child(3) { border-top: 1px solid rgba(255,255,255,0.07); border-left: none; }
+  .bs-item:nth-child(4) { border-top: 1px solid rgba(255,255,255,0.07); border-left: 1px solid rgba(255,255,255,0.07); }
+  .bs-val { font-size: 1.4rem; }
+  .bs-lbl { font-size: 0.52rem; }
+
+  /* Detail panel */
+  .detail-panel { max-width: 100%; }
+  .detail-inner { font-size: 0.7rem; }
+
+  /* Footer */
+  .footer { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 28px; }
+
+  /* Stem */
+  .stem { height: 18px; }
+
+  /* PDF button */
+  .pdf-btn { bottom: 16px; right: 16px; padding: 10px 18px; font-size: 0.68rem; }
+}
+
+/* Print */
+@media print {
+  body { background: #fff; padding: 20px; }
+  .pdf-btn { display: none; }
+  .detail-panel, .cj-detail { max-height: none !important; opacity: 1 !important; }
+  .cj, .campaign, .cr-group, .budget-strip { box-shadow: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="page-header">
+  <img class="logo-img" src="assets/logo.png" alt="Marcha para Jesus RMC">
+  <div class="header-right">
+    <div class="header-label">Plano de Tráfego Pago · Meta Ads</div>
+    <div class="header-title">Fase Inicial <span>2026</span></div>
+    <div class="header-sub">05 e 06 de junho · Praça Arautos da Paz · Taquaral / Campinas</div>
+  </div>
+</div>
+
+<!-- Org -->
+<div class="org">
+
+  <!-- Campaign -->
+  <div class="campaign" id="camp" onclick="toggle('camp-detail','camp-hint','▼ ver detalhes','▲ fechar')">
+    <div class="node-eyebrow">Campanha Única · Contínua</div>
+    <div class="node-title">Alcance / Frequência</div>
+    <div class="node-meta">
+      <span><strong>R$ 30</strong>/dia</span>
+      <span>·</span>
+      <span><strong>33</strong> dias</span>
+      <span>·</span>
+      <span>Total <strong>R$ 990</strong></span>
+      <span>·</span>
+      <span>Instagram + Facebook</span>
+    </div>
+    <div class="expand-hint" id="camp-hint">▼ ver detalhes</div>
+  </div>
+  <div class="detail-panel" id="camp-detail">
+    <div class="detail-inner">
+      <b>Objetivo:</b> Aparecer muito. Alcance máximo, alta frequência.<br>
+      <b>Duração:</b> 23/04 → 06/06/2026 (33 dias contínuos)<br>
+      <b>Veiculação:</b> Instagram feed, Stories e Reels + Facebook feed<br>
+      <b>Meta:</b> Mobilizar presença física no evento — não é conversão financeira<br>
+      <b>Verba:</b> R$ 500 (23/04→08/05) &nbsp;+&nbsp; R$ 500 (09/05→06/06)
+    </div>
+  </div>
+
+  <div class="stem orange"></div>
+
+  <div class="branch">
+    <div class="branch-h"></div>
+    <div class="branch-vl"></div>
+    <div class="branch-vr"></div>
+  </div>
+
+  <!-- Conjuntos -->
+  <div class="conjuntos">
+    <div>
+      <div class="cj frio" id="frio" onclick="toggle('frio-detail','frio-hint','▼ ver detalhes','▲ fechar')">
+        <div class="cj-head">
+          <div class="cj-name frio">Público Frio</div>
+          <div class="cj-budget frio">R$ 21<sub>/dia</sub></div>
+        </div>
+        <div class="tags">
+          <span class="tag frio">70% da verba</span>
+          <span class="tag frio">Estado de SP</span>
+          <span class="tag frio">18 – 55 anos</span>
+          <span class="tag frio">Público Aberto</span>
+        </div>
+        <div class="expand-hint-cj" id="frio-hint">▼ ver detalhes</div>
+      </div>
+      <div class="cj-detail" id="frio-detail">
+        <div class="cj-detail-inner frio">
+          <b>Segmentação:</b> 100% aberto — sem interesses<br>
+          <b>Localização:</b> Estado de São Paulo<br>
+          <b>Idade:</b> 18 a 55 anos<br>
+          <b>Objetivo:</b> Alcançar quem ainda não conhece a Marcha<br>
+          <b>Filosofia:</b> A Marcha é ferramenta de evangelismo — público amplo
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="cj quente" id="quente" onclick="toggle('quente-detail','quente-hint','▼ ver detalhes','▲ fechar')">
+        <div class="cj-head">
+          <div class="cj-name quente">Público Quente</div>
+          <div class="cj-budget quente">R$ 9<sub>/dia</sub></div>
+        </div>
+        <div class="tags">
+          <span class="tag quente">30% da verba</span>
+          <span class="tag quente">Seguidores IG</span>
+          <span class="tag quente">Engajados 365d</span>
+        </div>
+        <div class="expand-hint-cj" id="quente-hint">▼ ver detalhes</div>
+      </div>
+      <div class="cj-detail" id="quente-detail">
+        <div class="cj-detail-inner quente">
+          <b>Segmentação:</b> Público customizado<br>
+          <b>Inclui:</b> Seguidores + curtidas, comentários e DMs (365 dias)<br>
+          <b>Objetivo:</b> Manter frequência com quem já acompanha<br>
+          <b>Resultado esperado:</b> Reforço e mobilização da base existente
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stems -->
+  <div class="cj-stems">
+    <div class="cj-stem frio"><div></div></div>
+    <div class="cj-stem quente"><div></div></div>
+  </div>
+
+  <!-- Criativos -->
+  <div class="criativos">
+    <div class="cr-group">
+      <div class="cr-eye frio">Criativos · Público Frio</div>
+      <div class="cr-item"><div class="cr-dot frio"></div>Line-up Geral — todos os artistas</div>
+      <div class="cr-item"><div class="cr-dot frio"></div>Morada</div>
+      <div class="cr-item"><div class="cr-dot frio"></div>Gabriela Rocha</div>
+      <div class="cr-item"><div class="cr-dot frio"></div>Aftermovie Jeferson &amp; Suellen</div>
+      <div class="cr-item"><div class="cr-dot frio"></div>Card Data + Local · 05 e 06/06</div>
+    </div>
+    <div class="cr-group">
+      <div class="cr-eye quente">Criativos · Público Quente</div>
+      <div class="cr-item"><div class="cr-dot quente"></div>Line-up Geral — todos os artistas</div>
+      <div class="cr-item"><div class="cr-dot quente"></div>Morada</div>
+      <div class="cr-item"><div class="cr-dot quente"></div>Gabriela Rocha</div>
+      <div class="cr-item"><div class="cr-dot quente"></div>Card Data + Local · 05 e 06/06</div>
+    </div>
+  </div>
+
+  <!-- Budget strip -->
+  <div class="budget-strip">
+    <div class="bs-item">
+      <div class="bs-val">R$30</div>
+      <div class="bs-lbl">Diária</div>
+    </div>
+    <div class="bs-item">
+      <div class="bs-val">33</div>
+      <div class="bs-lbl">Dias</div>
+    </div>
+    <div class="bs-item">
+      <div class="bs-val">R$990</div>
+      <div class="bs-lbl">Investimento total</div>
+    </div>
+    <div class="bs-item">
+      <div class="bs-val">2</div>
+      <div class="bs-lbl">Conjuntos de anúncios</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <div class="footer-text">Fest Gospel · Marcha para Jesus RMC · Plano de Mídia 2026</div>
+  <div class="footer-dots">
+    <div class="fdot" style="background:#ff3f00"></div>
+    <div class="fdot" style="background:#00b4ff"></div>
+    <div class="fdot" style="background:#5b60e8"></div>
+  </div>
+</div>
+
+<button class="pdf-btn" onclick="window.print()">
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+  Salvar PDF
+</button>
+
+<script>
+function toggle(panelId, hintId, labelClose, labelOpen) {
+  const panel = document.getElementById(panelId);
+  const hint  = document.getElementById(hintId);
+  const isOpen = panel.classList.toggle('open');
+  if (hint) hint.textContent = isOpen ? labelOpen : labelClose;
+}
+</script>
+</body>
+</html>
